@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Arc — привычки и задачи</title>
+<meta name="description" content="Личный трекер привычек и задач">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#173C33">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute; width:0; height:0">
+  <defs>
+    <symbol id="ic-today" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-habits" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="ic-tasks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="ic-stats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></symbol>
+    <symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="ic-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-3 4-3 8a3 3 0 006 0c1.5 1 2 2.6 2 4a5 5 0 01-10 0c0-4 3-5 3-8 0 0 1 .5 2 2 .3-2.5-1-4.5 0-6z"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="ic-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></symbol>
+    <symbol id="ic-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></symbol>
+    <symbol id="ic-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+
+  <!-- ===================== TODAY ===================== -->
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Arc</p>
+      <h1 id="greeting">Привет</h1>
+    </div>
+    <button class="icon-btn" data-nav="settings" aria-label="Настройки"><svg><use href="#ic-settings"/></svg></button>
+  </header>
+
+  <main class="screen" id="screen-today">
+    <div class="arc-card">
+      <p class="arc-date" id="arc-date">—</p>
+      <div class="arc-wrap">
+        <svg viewBox="0 0 208 208">
+          <circle class="arc-track" cx="104" cy="104" r="92"/>
+          <circle class="arc-progress" id="arc-progress-circle" cx="104" cy="104" r="92"/>
+        </svg>
+        <div class="arc-center">
+          <div class="arc-percent" id="arc-percent">0%</div>
+          <div class="arc-label" id="arc-sub">пока пусто</div>
+        </div>
+      </div>
+      <div class="arc-foot">
+        <div class="arc-stat"><b id="arc-habits-done">0/0</b><span>привычки</span></div>
+        <div class="arc-stat"><b id="arc-tasks-done">0/0</b><span>задачи</span></div>
+        <div class="arc-stat"><span class="streak-flame"><svg><use href="#ic-flame"/></svg><b id="arc-best-streak">0</b></span></div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Привычки сегодня</h2><span class="count" id="today-habits-count">0</span></div>
+    <div class="list" id="today-habits-list"></div>
+
+    <div class="section-head"><h2>Задачи на сегодня</h2><span class="count" id="today-tasks-count">0</span></div>
+    <div class="list" id="today-tasks-list"></div>
+  </main>
+
+  <!-- ===================== HABITS ===================== -->
+  <main class="screen" id="screen-habits" hidden>
+    <div class="section-head" style="margin-top:14px"><h2>Все привычки</h2><span class="count" id="habits-total-count">0</span></div>
+    <div class="list" id="habits-list"></div>
+  </main>
+
+  <!-- ===================== TASKS ===================== -->
+  <main class="screen" id="screen-tasks" hidden>
+    <div class="seg" style="margin-top:14px" id="tasks-filter">
+      <button class="active" data-filter="active">Активные</button>
+      <button data-filter="all">Все</button>
+      <button data-filter="done">Готово</button>
+    </div>
+    <div class="list" id="tasks-list" style="margin-top:14px"></div>
+  </main>
+
+  <!-- ===================== STATS ===================== -->
+  <main class="screen" id="screen-stats" hidden>
+    <div class="section-head" style="margin-top:14px"><h2>Статистика</h2></div>
+    <div class="kpi-grid">
+      <div class="kpi"><b id="kpi-week">0%</b><span>неделя</span></div>
+      <div class="kpi"><b id="kpi-streak">0</b><span>лучший стрик</span></div>
+      <div class="kpi"><b id="kpi-tasks">0</b><span>задач выполнено</span></div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Привычки за 7 дней</h3>
+      <div class="bar-chart" id="week-bar-chart"></div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Активность за месяц</h3>
+      <div class="month-heat" id="month-heat"></div>
+    </div>
+
+    <div class="stat-card">
+      <h3>По привычкам</h3>
+      <div id="per-habit-stats"></div>
+    </div>
+  </main>
+
+  <!-- ===================== SETTINGS ===================== -->
+  <main class="screen" id="screen-settings" hidden>
+    <div class="section-head" style="margin-top:14px"><h2>Настройки</h2></div>
+
+    <div class="settings-group">
+      <div class="settings-row" style="flex-direction:column; align-items:stretch;">
+        <div>
+          <div class="label">Тема</div>
+          <div class="desc">Как должен выглядеть интерфейс</div>
+        </div>
+        <div class="theme-seg" id="theme-seg" style="margin-top:12px">
+          <button data-theme-choice="light"><svg><use href="#ic-sun"/></svg>Светлая</button>
+          <button data-theme-choice="dark"><svg><use href="#ic-moon"/></svg>Тёмная</button>
+          <button data-theme-choice="system"><svg><use href="#ic-auto"/></svg>Системная</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-row">
+        <div>
+          <div class="label">Уведомления</div>
+          <div class="desc">Напоминания о задачах в указанное время</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="notif-toggle"><span class="track"><span class="thumb"></span></span></label>
+      </div>
+      <div class="settings-row" id="notif-hint-row">
+        <p class="hint" id="notif-hint" style="margin:0">Работает, пока приложение установлено и хотя бы изредка открывается — это ограничение веб-платформы на Android. Полностью надёжные push-уведомления в закрытом приложении требуют сервера и здесь не реализованы.</p>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-row">
+        <div>
+          <div class="label">Экспорт данных</div>
+          <div class="desc">Сохранить резервную копию в файл</div>
+        </div>
+        <button class="btn btn-ghost" id="btn-export">Скачать</button>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="label">Импорт данных</div>
+          <div class="desc">Восстановить из файла</div>
+        </div>
+        <button class="btn btn-ghost" id="btn-import">Выбрать</button>
+      </div>
+      <input type="file" id="import-file" accept="application/json" hidden>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-row">
+        <div>
+          <div class="label" style="color:var(--bad)">Удалить все данные</div>
+          <div class="desc">Необратимое действие</div>
+        </div>
+        <button class="btn btn-danger" id="btn-wipe">Удалить</button>
+      </div>
+    </div>
+
+    <p class="hint" style="text-align:center; margin-top:6px">Все данные хранятся только на этом устройстве.</p>
+  </main>
+
+  <!-- ===================== TAB BAR ===================== -->
+  <nav class="tabbar">
+    <button class="tab active" data-nav="today"><svg><use href="#ic-today"/></svg>Сегодня</button>
+    <button class="tab" data-nav="habits"><svg><use href="#ic-habits"/></svg>Привычки</button>
+    <button class="tab" data-nav="tasks"><svg><use href="#ic-tasks"/></svg>Задачи</button>
+    <button class="tab" data-nav="stats"><svg><use href="#ic-stats"/></svg>Статистика</button>
+  </nav>
+
+  <button class="fab" id="fab-add" aria-label="Добавить"><svg><use href="#ic-plus"/></svg></button>
+
+</div>
+
+<!-- ===================== SHEET: choose type ===================== -->
+<div class="sheet-backdrop" id="backdrop"></div>
+
+<div class="sheet" id="sheet-choose">
+  <div class="sheet-handle"></div>
+  <h3>Что добавим?</h3>
+  <div class="row-gap">
+    <button class="btn btn-primary flex1" id="choose-habit">
+      <svg><use href="#ic-habits"/></svg> Привычка
+    </button>
+    <button class="btn btn-ghost flex1" id="choose-task">
+      <svg><use href="#ic-tasks"/></svg> Задача
+    </button>
+  </div>
+</div>
+
+<!-- ===================== SHEET: habit form ===================== -->
+<div class="sheet" id="sheet-habit">
+  <div class="sheet-handle"></div>
+  <h3 id="habit-form-title">Новая привычка</h3>
+  <input type="hidden" id="habit-id">
+
+  <div class="field">
+    <label>Название</label>
+    <input type="text" id="habit-name" placeholder="Например, Читать 20 минут" maxlength="60">
+  </div>
+
+  <div class="field">
+    <label>Тип</label>
+    <div class="seg" id="habit-type-seg">
+      <button type="button" class="active" data-value="good">✓ Хорошая</button>
+      <button type="button" data-value="bad">✕ Плохая (отказ)</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Иконка</label>
+    <div class="icon-picker" id="habit-icon-picker"></div>
+  </div>
+
+  <div class="field">
+    <label>Цвет</label>
+    <div class="color-picker" id="habit-color-picker"></div>
+  </div>
+
+  <div class="field">
+    <label>Частота</label>
+    <div class="seg" id="habit-freq-seg">
+      <button type="button" class="active" data-value="daily">Каждый день</button>
+      <button type="button" data-value="days">По дням</button>
+    </div>
+  </div>
+
+  <div class="field" id="habit-days-field" hidden>
+    <label>Дни недели</label>
+    <div class="day-picker" id="habit-day-picker"></div>
+  </div>
+
+  <div class="sheet-actions">
+    <button class="btn btn-danger" id="habit-delete" hidden>Удалить</button>
+    <button class="btn btn-primary flex1" id="habit-save">Сохранить</button>
+  </div>
+</div>
+
+<!-- ===================== SHEET: task form ===================== -->
+<div class="sheet" id="sheet-task">
+  <div class="sheet-handle"></div>
+  <h3 id="task-form-title">Новая задача</h3>
+  <input type="hidden" id="task-id">
+
+  <div class="field">
+    <label>Название</label>
+    <input type="text" id="task-title" placeholder="Например, Позвонить врачу" maxlength="80">
+  </div>
+
+  <div class="field">
+    <label>Заметка (необязательно)</label>
+    <textarea id="task-notes" placeholder="Детали..."></textarea>
+  </div>
+
+  <div class="field">
+    <label>Срок и напоминание</label>
+    <input type="datetime-local" id="task-due">
+  </div>
+
+  <div class="field">
+    <label>Приоритет</label>
+    <div class="seg" id="task-priority-seg">
+      <button type="button" data-value="low">Низкий</button>
+      <button type="button" class="active" data-value="med">Средний</button>
+      <button type="button" data-value="high">Высокий</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Категория</label>
+    <input type="text" id="task-category" placeholder="Работа, Дом, Здоровье..." maxlength="24">
+  </div>
+
+  <div class="field">
+    <label>Повтор</label>
+    <div class="seg" id="task-repeat-seg">
+      <button type="button" class="active" data-value="none">Не повторять</button>
+      <button type="button" data-value="daily">Ежедневно</button>
+      <button type="button" data-value="weekly">Еженедельно</button>
+    </div>
+  </div>
+
+  <div class="sheet-actions">
+    <button class="btn btn-danger" id="task-delete" hidden>Удалить</button>
+    <button class="btn btn-primary flex1" id="task-save">Сохранить</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
